@@ -510,6 +510,7 @@ HTML_TEMPLATE = """<!doctype html>
   <meta name="keywords" content="youtube video downloader, 4k video downloader, 1080p mp4 downloader, youtube to mp3, hd video saver" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#070b14" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="/manifest.webmanifest" />
