@@ -99,7 +99,9 @@ def find_ffmpeg_location() -> str | None:
 def find_cookie_file() -> str | None:
     secret_cookie = Path("/etc/secrets/cookies.txt")
     if secret_cookie.is_file():
-        return str(secret_cookie)
+        writable_cookie = TEMP_ROOT / "cookies.txt"
+        shutil.copyfile(secret_cookie, writable_cookie)
+        return str(writable_cookie)
     env_cookies = os.getenv("YOUTUBE_COOKIES", "").strip()
     if env_cookies:
         cookie_path = TEMP_ROOT / "cookies.txt"
@@ -241,7 +243,7 @@ def run_download_job(job_id: str, url: str, preset_key: str) -> None:
         )
     except Exception as exc:
         msg = strip_ansi(str(exc))
-        if "confirm you're not a bot" in msg.lower() or "sign in to confirm" in msg.lower():
+        if "not a bot" in msg.lower() or "sign in to confirm" in msg.lower():
             msg = "This video is temporarily blocked by YouTube's bot check on the server. Please try again later or contact the site owner to refresh server cookies."
         else:
             msg = re.sub(r"yt-dlp", APP_NAME, msg, flags=re.IGNORECASE)
