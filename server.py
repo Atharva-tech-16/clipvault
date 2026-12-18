@@ -96,7 +96,20 @@ def find_ffmpeg_location() -> str | None:
     return None
 
 
+def find_cookie_file() -> str | None:
+    secret_cookie = Path("/etc/secrets/cookies.txt")
+    if secret_cookie.is_file():
+        return str(secret_cookie)
+    env_cookies = os.getenv("YOUTUBE_COOKIES", "").strip()
+    if env_cookies:
+        cookie_path = TEMP_ROOT / "cookies.txt"
+        cookie_path.write_text(env_cookies, encoding="utf-8")
+        return str(cookie_path)
+    return None
+
+
 FFMPEG_DIR = find_ffmpeg_location()
+COOKIE_FILE = find_cookie_file()
 
 
 def strip_ansi(text: str) -> str:
@@ -184,6 +197,8 @@ def run_download_job(job_id: str, url: str, preset_key: str) -> None:
     }
     if FFMPEG_DIR:
         ydl_opts["ffmpeg_location"] = FFMPEG_DIR
+    if COOKIE_FILE:
+        ydl_opts["cookiefile"] = COOKIE_FILE
     if preset["merge_output_format"]:
         ydl_opts["merge_output_format"] = preset["merge_output_format"]
     if preset["audio_only"]:
@@ -226,7 +241,10 @@ def run_download_job(job_id: str, url: str, preset_key: str) -> None:
         )
     except Exception as exc:
         msg = strip_ansi(str(exc))
-        msg = re.sub(r"yt-dlp", APP_NAME, msg, flags=re.IGNORECASE)
+        if "confirm you're not a bot" in msg.lower() or "sign in to confirm" in msg.lower():
+            msg = "This video is temporarily blocked by YouTube's bot check on the server. Please try again later or contact the site owner to refresh server cookies."
+        else:
+            msg = re.sub(r"yt-dlp", APP_NAME, msg, flags=re.IGNORECASE)
         update_job(status="error", error=msg)
 
 
