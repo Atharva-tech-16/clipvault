@@ -634,9 +634,10 @@ HTML_TEMPLATE = """<!doctype html>
       border-radius: 999px; overflow: hidden; margin: 10px 0 8px; border: 1px solid var(--border);
     }
     .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #3b82f6, #06b6d4); transition: width 0.25s; }
-    .meta { color: var(--muted); font-size: 0.86rem; }
-    .stats { display: flex; justify-content: space-between; font-size: 0.86rem; color: var(--muted); }
-    .error { color: var(--err); margin-top: 10px; font-size: 0.9rem; white-space: pre-wrap; }
+    .meta { color: var(--muted); font-size: 0.86rem; overflow-wrap: anywhere; word-break: break-word; }
+    .stats { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 0.86rem; color: var(--muted); }
+    .error { color: var(--err); margin-top: 10px; font-size: 0.9rem; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+    #vidTitle { overflow-wrap: anywhere; word-break: break-word; }
     .save-link {
       display: none; margin-top: 12px; text-align: center; text-decoration: none;
       background: var(--ok); color: #052e16; font-weight: 700; padding: 11px 16px; border-radius: 10px;
@@ -666,10 +667,16 @@ HTML_TEMPLATE = """<!doctype html>
       text-align: center; color: var(--muted); font-size: 0.85rem;
     }
     @media (max-width: 600px) {
-      .hero { padding: 32px 0 20px; }
-      .app-card { padding: 16px; }
-      .row { flex-direction: column; }
-      .btn-sec { padding: 11px 16px; }
+      .container { padding: 0 14px; }
+      nav { flex-wrap: wrap; gap: 10px; padding: 14px 0; }
+      .user-pill { max-width: 100%; font-size: 0.82rem; padding: 5px 10px; }
+      .hero { padding: 24px 0 16px; }
+      .hero p { font-size: 0.95rem; }
+      .app-card { padding: 16px 14px; margin-top: 20px; border-radius: 14px; }
+      .row { flex-direction: column; gap: 8px; }
+      input[type="url"], select, .btn-primary, .btn-sec { font-size: 16px; min-height: 46px; }
+      .btn-sec { padding: 10px 16px; width: 100%; }
+      .features { margin: 36px 0 28px; }
     }
   </style>
 </head>
