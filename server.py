@@ -112,6 +112,7 @@ def find_cookie_file() -> str | None:
 
 FFMPEG_DIR = find_ffmpeg_location()
 COOKIE_FILE = find_cookie_file()
+PROXY_URL = os.getenv("YOUTUBE_PROXY", "").strip()
 
 
 def strip_ansi(text: str) -> str:
@@ -127,6 +128,8 @@ def get_base_url(request: Request) -> str:
 
 
 def get_current_user(request: Request) -> dict[str, str] | None:
+    if os.getenv("DEV_BYPASS_AUTH", "").lower() == "true":
+        return {"email": "local@clipvault", "name": "Local User", "picture": ""}
     token = request.cookies.get("cv_session")
     if not token:
         return None
@@ -201,6 +204,8 @@ def run_download_job(job_id: str, url: str, preset_key: str) -> None:
         ydl_opts["ffmpeg_location"] = FFMPEG_DIR
     if COOKIE_FILE:
         ydl_opts["cookiefile"] = COOKIE_FILE
+    if PROXY_URL:
+        ydl_opts["proxy"] = PROXY_URL
     if preset["merge_output_format"]:
         ydl_opts["merge_output_format"] = preset["merge_output_format"]
     if preset["audio_only"]:
